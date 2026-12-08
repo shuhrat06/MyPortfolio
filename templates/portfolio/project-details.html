@@ -1,0 +1,187 @@
+{% extends 'base_portfolio.html' %}
+{% load i18n %}
+
+{% block title %} {{ site_data.name }} | {{ project.name }} {% endblock %}
+
+
+
+{% block content %}
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title">
+      <div class="heading">
+        <div class="container">
+          <div class="row d-flex justify-content-center text-center">
+            <div class="col-lg-8">
+              <p class="mb-1" style="color: yellow;">
+                “ {{ quotation.text }} ” - {{ quotation.author }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="breadcrumbs">
+        <div class="container">
+          <ol>
+            <li><a href="{% url 'p-home' %}">{% trans 'Asosiy' %}</a></li>
+            <li><a href="{% url 'p-projects' %}">{% trans 'Loyihalar' %}</a></li>
+            <li class="current">{{ project.name }}</li>
+          </ol>
+        </div>
+      </nav>
+    </div><!-- End Page Title -->
+
+    <!-- Portfolio Details Section -->
+    <section id="portfolio-details" class="portfolio-details section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-8">
+            <div class="portfolio-details-slider swiper init-swiper">
+              
+              <script type="application/json" class="swiper-config">
+                {
+                  "loop": true,
+                  "speed": 600,
+                  "slidesPerView": 1,
+                  "pagination": {
+                      "el": ".swiper-pagination",
+                      "type": "bullets",
+                      "clickable": true
+                  }
+                }
+              </script>
+
+              <div class="swiper-wrapper align-items-center">
+                {% for media in project.medias.all %}
+                <div class="swiper-slide">
+                  {% if media.media_type == 'photo' %}
+                    <img src="{{ media.file.url }}" alt="{{ project.name }}">
+                  {% else %}
+                    <video controls preload="metadata" style="width: 100%; height: auto;">
+                      <source src="{{ media.file.url }}" type="video/mp4">
+                      {% trans "Brauzeringiz videoni qo'llab-quvvatlamaydi." %}
+                    </video>
+                  {% endif %}
+                </div>
+                {% endfor %}
+              </div>
+              <div class="swiper-pagination"></div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="portfolio-info" data-aos="fade-up" data-aos-delay="200">
+              <h3> {% trans "Loyiha ma'lumotlari" %} </h3>
+              <ul>
+                <li><strong>{% trans 'Kategoriya' %}</strong>: {{ project.category.name }}</li>
+                <li><strong>{% trans 'Buyurtmachi' %}</strong>: {{ project.client }}</li>
+                <li><strong>{% trans 'Ishga tushirilgan' %}</strong>: {{ project.date|date:"d-m-Y" }}</li>
+                {% if project.url %}
+                <li><strong>URL</strong>: <a href="{{ project.url }}" target="_blank">
+                  {% if project.domain %}
+                  {{ project.domain }}
+                  {% else %}
+                  {{ project.url }}
+                  {% endif %}
+                </a></li>
+                {% endif %}
+              </ul>
+            </div>
+            <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
+              {{ project.content|safe }}
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Portfolio Details Section -->
+
+  </main>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    document.querySelectorAll('.portfolio-details-slider').forEach(function (slider) {
+
+        const swiper = slider.swiper;
+
+        if (!swiper) return;
+
+        let slideTimer = null;
+        const delay = 5000;
+
+        function stopTimer() {
+            clearTimeout(slideTimer);
+            slideTimer = null;
+        }
+
+        function startTimer() {
+            stopTimer();
+
+            const activeSlide = swiper.slides[swiper.activeIndex];
+            if (!activeSlide) return;
+
+            const video = activeSlide.querySelector('video');
+
+            // Agar video mavjud va ijro etilayotgan bo'lsa, kutamiz
+            if (video && !video.ended) {
+                return;
+            }
+
+            slideTimer = setTimeout(function () {
+                swiper.slideNext();
+            }, delay);
+        }
+
+        function handleSlideChange() {
+            stopTimer();
+
+            // Barcha videolarni to'xtatish
+            slider.querySelectorAll('video').forEach(function (video) {
+                video.pause();
+                video.currentTime = 0;
+            });
+
+            startTimer();
+        }
+
+        // Slayd o'zgarganda
+        swiper.on('slideChangeTransitionEnd', handleSlideChange);
+
+        // Barcha videolarga hodisalar biriktirish
+        slider.querySelectorAll('video').forEach(function (video) {
+
+            video.addEventListener('play', function () {
+                stopTimer();
+            });
+
+            video.addEventListener('ended', function () {
+                startTimer();
+            });
+
+            // Video pauza qilinganda avtomatik o'tishni kutish
+            video.addEventListener('pause', function () {
+                if (!video.ended) {
+                    stopTimer();
+                }
+            });
+
+        });
+
+        // Dastlabki slayd uchun taymer
+        startTimer();
+
+    });
+
+});
+</script>
+
+{% endblock %}

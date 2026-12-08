@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+{% load static %}
+{% load i18n %}
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <title>404 | {% trans "Sahifa topilmadi" %}</title>
+
+    {% if site_data.icon %}
+        <link rel="shortcut icon" href="{{ site_data.icon.url }}" type="image/x-icon">
+    {% endif %}
+
+    <link href="{% static 'portfolio/css/fonts.css' %}" rel="stylesheet">
+
+    <!-- Vendor CSS -->
+    <link href="{% static 'portfolio/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'portfolio/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link href="{% static 'portfolio/css/main.css' %}" rel="stylesheet">
+
+    <style>
+        body {
+            min-height: 100vh;
+        }
+
+        .error-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px 40px;
+        }
+
+        .error-content {
+            max-width: 650px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .error-code {
+            font-size: clamp(120px, 25vw, 220px);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -12px;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .error-content h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .error-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: color-mix(in srgb, var(--default-color), transparent 25%);
+        }
+
+        .home-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border-radius: 50px;
+            background: var(--accent-color);
+            color: var(--contrast-color);
+            font-weight: 500;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .home-button:hover {
+            background: color-mix(in srgb, var(--accent-color), transparent 15%);
+            color: var(--contrast-color);
+            transform: translateY(-3px);
+        }
+
+        .error-footer {
+            margin-top: 50px;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 576px) {
+            .error-content h2 {
+                font-size: 25px;
+            }
+
+            .error-code {
+                letter-spacing: -6px;
+            }
+        }
+    </style>
+</head>
+
+<body class="index-page">
+
+    <!-- Header -->
+    <header id="header" class="header d-flex align-items-center fixed-top">
+        <div class="container-fluid container-xl d-flex align-items-center">
+
+            <a href="{% url 'p-home' %}" class="logo d-flex align-items-center gap-2">
+                {% if site_data.icon %}
+                    <img src="{{ site_data.icon.url }}"
+                         alt="{{ site_data.name }}"
+                         style="width: 42px; height: 42px; object-fit: contain;">
+                {% endif %}
+
+                <h1 class="sitename mb-0">{{ site_data.name }}</h1>
+            </a>
+
+        </div>
+    </header>
+
+    <!-- 404 Content -->
+    <main class="error-page">
+        <div class="error-content">
+
+            <div class="error-code">404</div>
+
+            <h2>{% trans "Sahifa topilmadi!" %}</h2>
+
+            <p>
+                {% trans "Kechirasiz, siz qidirayotgan sahifa mavjud emas, o'chirilgan yoki manzili o'zgartirilgan bo'lishi mumkin." %}
+            </p>
+
+            <a href="{% url 'p-home' %}" class="home-button">
+                <i class="bi bi-house-door"></i>
+                {% trans "Bosh sahifaga qaytish" %}
+            </a>
+
+            <div class="error-footer">
+                &copy; {{ site_data.name }} | {% trans "Barcha huquqlar himoyalangan" %}
+            </div>
+
+        </div>
+    </main>
+
+    <script src="{% static 'portfolio/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+</body>
+</html>

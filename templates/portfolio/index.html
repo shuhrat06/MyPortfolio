@@ -1,0 +1,34 @@
+{% extends 'base_portfolio.html' %}
+{% load i18n %}
+
+{% block title %} {{ site_data.name }} | {% trans 'Asosiy' %} {% endblock %}
+
+{% block home_active %}class="active"{% endblock %}
+
+{% block extra_css %}
+
+{% endblock %}
+
+{% block content %}
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section dark-background">
+
+      <img src="{{ site_background.photo.url }}" alt="" data-aos="fade-in">
+
+      <div class="container hero-box" data-aos="zoom-out" data-aos-delay="100">
+        <h2> {{ full_name }} </h2>
+        <p><span class="typed" data-typed-items="{% for prof in professions %}{{ prof.name }}, {% endfor %}"></span><span class="typed-cursor typed-cursor--blink"></span></p>
+        <div class="social-links">
+          {% for contact in main_contacts %}
+          <a href="{{ contact.link }}" target="_blank"><i class="{{ contact.botstrap_icon }}"></i></a>
+          {% endfor %}
+        </div>
+      </div>
+
+    </section><!-- /Hero Section -->
+
+  </main>
+{% endblock %}
+  

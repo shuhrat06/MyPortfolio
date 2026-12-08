@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+{% load i18n %}
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title> {% block title %}{% endblock %} </title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <link rel="shortcut icon" href="{{ site_data.icon.url }}" type="image/x-icon">
+  <!-- Favicons -->
+  <link href="{% static 'portfolio/img/favicon.png' %}" rel="icon">
+  <link href="{% static 'portfolio/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <!-- <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet"> -->
+  <link href="{% static 'portfolio/css/fonts.css' %}" rel="stylesheet">
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'portfolio/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'portfolio/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'portfolio/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'portfolio/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+  <link href="{% static 'portfolio/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{% static 'portfolio/css/main.css' %}" rel="stylesheet">
+  <style>
+    #header {
+        background-color: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+    {% block extra_css %}
+    {% endblock %}
+  </style>
+
+</head>
+
+<body class="index-page">
+
+    <header id="header" class="header d-flex align-items-center fixed-top">
+        <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+            <a href="{% url 'p-home' %}" class="logo d-flex align-items-center gap-2">
+                {% if site_data.icon %}
+                    <img src="{{ site_data.icon.url }}"
+                        alt="{{ site_data.name|slice:':1' }}"
+                        style="width: 42px; height: 42px; object-fit: contain;">
+                {% endif %}
+
+                <h1 class="sitename mb-0">{{ site_data.name }}</h1>
+            </a>
+
+            <nav id="navmenu" class="navmenu">
+                <ul>
+                    <li><a href="{% url 'p-home' %}" {% block home_active %}{% endblock %}>{% trans 'Asosiy' %}</a></li>
+                    {% for page in active_pages %}
+                    <li>
+                        <a href="{% url page.url_name %}"
+                        {% if request.resolver_match.url_name == page.url_name %}
+                            class="active"
+                        {% endif %}>
+                            {% trans page.name_uz %}
+                        </a>
+                    </li>
+                    {% endfor %}
+
+                    <!-- Language dropdown -->
+                    {% get_current_language as CURRENT_LANGUAGE %}
+
+                    <li class="dropdown">
+                        <a href="#">
+                            <i class="bi bi-globe me-1"></i>
+                            <span>
+                                {% if CURRENT_LANGUAGE == 'uz' %}
+                                    O'zbekcha
+                                {% elif CURRENT_LANGUAGE == 'ru' %}
+                                    Русский
+                                {% else %}
+                                    English
+                                {% endif %}
+                            </span>
+                            <i class="bi bi-chevron-down toggle-dropdown"></i>
+                        </a>
+
+                        <ul>
+                            <li>
+                                <form action="{% url 'set_language' %}" method="post">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{% if request.get_full_path|slice:':4' == '/'|add:CURRENT_LANGUAGE|add:'/' %}{{ request.get_full_path|slice:'3:' }}{% else %}{{ request.get_full_path }}{% endif %}">
+                                    <input type="hidden" name="language" value="uz">
+                                    <button type="submit" class="dropdown-item border-0 bg-transparent w-100 text-start">
+                                        🇺🇿 O'zbekcha
+                                    </button>
+                                </form>
+                            </li>
+
+                            <li>
+                                <form action="{% url 'set_language' %}" method="post">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{% if request.get_full_path|slice:':4' == '/'|add:CURRENT_LANGUAGE|add:'/' %}{{ request.get_full_path|slice:'3:' }}{% else %}{{ request.get_full_path }}{% endif %}">
+                                    <input type="hidden" name="language" value="ru">
+                                    <button type="submit" class="dropdown-item border-0 bg-transparent w-100 text-start">
+                                        🇷🇺 Русский
+                                    </button>
+                                </form>
+                            </li>
+
+                            <li>
+                                <form action="{% url 'set_language' %}" method="post">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{% if request.get_full_path|slice:':4' == '/'|add:CURRENT_LANGUAGE|add:'/' %}{{ request.get_full_path|slice:'3:' }}{% else %}{{ request.get_full_path }}{% endif %}">
+                                    <input type="hidden" name="language" value="en">
+                                    <button type="submit" class="dropdown-item border-0 bg-transparent w-100 text-start">
+                                        🇬🇧 English
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+            </nav>
+
+        </div>
+    </header>
+
+
+  {% block content %}{% endblock %}
+
+  <footer id="footer" class="footer dark-background">
+    <div class="container">
+      <h3 class="sitename">{{ site_data.name }}</h3>
+      <p>“ {{ footer_quotation.text }} ” - {{ footer_quotation.author }}</p>
+      <div class="social-links d-flex justify-content-center">
+        {% for contact in main_contacts %}
+            <a href="{{ contact.link }}" target="_blank"><i class="{{ contact.botstrap_icon }}"></i></a>
+        {% endfor %}
+      </div>
+      <div class="container">
+        <div class="copyright">
+          <span>Copyright | </span><strong class="px-1 sitename">{{ site_data.name }}</strong><span> | All Rights Reserved</span>
+        </div>
+        <div class="credits">
+          
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="{% static 'portfolio/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'portfolio/vendor/php-email-form/validate.js' %}"></script>
+  <script src="{% static 'portfolio/vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'portfolio/vendor/typed.js/typed.umd.js' %}"></script>
+  <script src="{% static 'portfolio/vendor/purecounter/purecounter_vanilla.js' %}"></script>
+  <script src="{% static 'portfolio/vendor/waypoints/noframework.waypoints.js' %}"></script>
+  <script src="{% static 'portfolio/vendor/swiper/swiper-bundle.min.js' %}"></script>
+  <script src="{% static 'portfolio/vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'portfolio/vendor/imagesloaded/imagesloaded.pkgd.min.js' %}"></script>
+  <script src="{% static 'portfolio/vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+
+  <!-- Main JS File -->
+  <script src="{% static 'portfolio/js/main.js' %}"></script>
+
+  {% block extra_js %}
+  {% endblock %}
+
+</body>
+
+</html>

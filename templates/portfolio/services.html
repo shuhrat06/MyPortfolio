@@ -1,0 +1,74 @@
+{% extends 'base_portfolio.html' %}
+{% load i18n %}
+
+{% block title %} {{ site_data.name }} | {% trans 'Xizmatlar' %} {% endblock %}
+
+
+{% block extra_css %}
+
+{% endblock %}
+
+{% block content %}
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title" data-aos="fade">
+      <div class="heading">
+        <div class="container">
+          <div class="row d-flex justify-content-center text-center">
+            <div class="col-lg-8">
+              <p class="mb-1" style="color: yellow;">
+                “ {{ quotation.text }} ” - {{ quotation.author }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="breadcrumbs">
+        <div class="container">
+          <ol>
+            <li><a href="{% url 'p-home' %}">{% trans 'Asosiy' %}</a></li>
+            <li class="current">{% trans 'Xizmatlar' %}</li>
+          </ol>
+        </div>
+      </nav>
+    </div><!-- End Page Title -->
+
+    <!-- Services Section -->
+    <section id="services" class="services section">
+
+      <div class="container">
+
+        <div class="row gy-4">
+          {% for service in services %}
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+              <div class="service-item position-relative">
+                <div class="icon">
+                  {% if service.icon %}
+                    <img src="{{ service.icon.url }}"
+                        alt="{{ service.name }}"
+                        width="40"
+                        height="40"
+                        style="object-fit: contain;">
+                  {% else %}
+                    {{ service.botstrap_icon }}
+                  {% endif %}
+                </div>
+
+                <a href="{% if service.content %}{% url 'p-service-detail' service.id %}{% endif %}" class="stretched-link">
+                  <h3>{{ service.name }}</h3>
+                </a>
+
+                <p>{{ service.caption }}</p>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+      </div>
+
+
+    </section><!-- /Services Section -->
+
+  </main>
+{% endblock %}

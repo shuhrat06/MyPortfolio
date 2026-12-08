@@ -1,0 +1,177 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 10:17+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: .\404.html:11
+msgid "Sahifa topilmadi"
+msgstr ""
+
+#: .\404.html:130
+msgid "Sahifa topilmadi!"
+msgstr ""
+
+#: .\404.html:133
+msgid ""
+"Kechirasiz, siz qidirayotgan sahifa mavjud emas, o'chirilgan yoki manzili "
+"o'zgartirilgan bo'lishi mumkin."
+msgstr ""
+
+#: .\404.html:138
+msgid "Bosh sahifaga qaytish"
+msgstr ""
+
+#: .\404.html:142
+msgid "Barcha huquqlar himoyalangan"
+msgstr ""
+
+#: .\admin\login.html:15
+#, python-format
+msgid ""
+"You are authenticated as %(username)s, but are not authorized to access this "
+"page. Would you like to login to a different account?"
+msgstr ""
+
+#: .\admin\login.html:58
+msgid "Forgotten your password or username?"
+msgstr ""
+
+#: .\admin\login.html:70
+msgid "Log in"
+msgstr ""
+
+#: .\portfolio\about.html:6 .\portfolio\base_portfolio.html:56
+msgid "Men haqimda"
+msgstr ""
+
+#: .\portfolio\about.html:38 .\portfolio\base_portfolio.html:55
+#: .\portfolio\contact.html:80 .\portfolio\index.html:4
+#: .\portfolio\project-details.html:28 .\portfolio\projects.html:209
+#: .\portfolio\resume.html:65 .\portfolio\service-details.html:31
+#: .\portfolio\services.html:31
+msgid "Asosiy"
+msgstr ""
+
+#: .\portfolio\about.html:39
+msgid "Haqida"
+msgstr ""
+
+#: .\portfolio\about.html:67
+msgid "To'liq ism"
+msgstr ""
+
+#: .\portfolio\about.html:70
+msgid "Yosh"
+msgstr ""
+
+#: .\portfolio\about.html:73
+msgid "Email"
+msgstr ""
+
+#: .\portfolio\about.html:80
+msgid "Ta'lim daraja"
+msgstr ""
+
+#: .\portfolio\about.html:83
+msgid "Universitet"
+msgstr ""
+
+#: .\portfolio\about.html:86
+msgid "Yo'nalish"
+msgstr ""
+
+#: .\portfolio\about.html:109
+msgid "Ko'nikmalar"
+msgstr ""
+
+#: .\portfolio\about.html:111 .\portfolio\about.html:184
+msgid "Mening"
+msgstr ""
+
+#: .\portfolio\about.html:112
+msgid "Ko'nikmalarim"
+msgstr ""
+
+#: .\portfolio\about.html:182
+msgid "Qiziqishlar"
+msgstr ""
+
+#: .\portfolio\about.html:185
+msgid "Qiziqishlarim"
+msgstr ""
+
+#: .\portfolio\base_portfolio.html:57 .\portfolio\resume.html:4
+#: .\portfolio\resume.html:66
+msgid "Resume"
+msgstr ""
+
+#: .\portfolio\base_portfolio.html:58 .\portfolio\service-details.html:4
+#: .\portfolio\service-details.html:32 .\portfolio\services.html:4
+#: .\portfolio\services.html:32
+msgid "Xizmatlar"
+msgstr ""
+
+#: .\portfolio\base_portfolio.html:59 .\portfolio\project-details.html:29
+#: .\portfolio\projects.html:4 .\portfolio\projects.html:210
+msgid "Loyihalar"
+msgstr ""
+
+#: .\portfolio\base_portfolio.html:60 .\portfolio\contact.html:4
+#: .\portfolio\contact.html:81
+msgid "Aloqa"
+msgstr ""
+
+#: .\portfolio\contact.html:114
+msgid "Ismingiz"
+msgstr ""
+
+#: .\portfolio\contact.html:119
+msgid "Mavzu (maqsad)"
+msgstr ""
+
+#: .\portfolio\contact.html:134
+msgid "Xabar"
+msgstr ""
+
+#: .\portfolio\contact.html:139
+msgid "Xabarni yuborish"
+msgstr ""
+
+#: .\portfolio\project-details.html:82
+msgid "Loyiha ma'lumotlari"
+msgstr ""
+
+#: .\portfolio\project-details.html:84
+msgid "Kategoriya"
+msgstr ""
+
+#: .\portfolio\project-details.html:85
+msgid "Buyurtmachi"
+msgstr ""
+
+#: .\portfolio\project-details.html:86
+msgid "Ishga tushirilgan"
+msgstr ""
+
+#: .\portfolio\projects.html:225
+msgid "Barchasi"
+msgstr ""
+
+#: .\portfolio\projects.html:261
+msgid "Loyiha topilmadi."
+msgstr ""

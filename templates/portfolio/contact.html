@@ -1,0 +1,152 @@
+{% extends 'base_portfolio.html' %}
+{% load i18n %}
+
+{% block title %} {{ site_data.name }} | {% trans 'Aloqa' %} {% endblock %}
+
+
+
+
+{% block extra_css %}
+  .contact-form {
+    padding: 30px;
+    margin-top: 30px;
+  }
+
+  .contact-form .form-control {
+    color: var(--default-color);
+    background-color: var(--surface-color);
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 80%);
+    border-radius: 4px;
+    padding: 12px 15px;
+    font-size: 14px;
+    box-shadow: none;
+    transition: 0.3s;
+  }
+
+  .contact-form .form-control:focus {
+    border-color: var(--accent-color);
+  }
+
+  .contact-form .form-control::placeholder {
+    color: color-mix(in srgb, var(--default-color), transparent 50%);
+  }
+
+  .contact-form textarea.form-control {
+    min-height: 150px;
+    resize: vertical;
+  }
+
+  .contact-form button[type="submit"] {
+    color: var(--contrast-color);
+    background: var(--accent-color);
+    border: 0;
+    padding: 12px 35px;
+    border-radius: 50px;
+    transition: 0.4s;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .contact-form button[type="submit"]:hover {
+    background: color-mix(in srgb, var(--accent-color), transparent 20%);
+  }
+
+  @media (max-width: 576px) {
+    .contact-form {
+      padding: 15px 0;
+    }
+  }
+{% endblock %}
+
+{% block content %}
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title" data-aos="fade">
+      <div class="heading">
+        <div class="container">
+          <div class="row d-flex justify-content-center text-center">
+            <div class="col-lg-8">
+              <p class="mb-1" style="color: yellow;">
+                “ {{ quotation.text }} ” - {{ quotation.author }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="breadcrumbs">
+        <div class="container">
+          <ol>
+            <li><a href="{% url 'p-home' %}">{% trans 'Asosiy' %}</a></li>
+            <li class="current">{% trans 'Aloqa' %}</li>
+          </ol>
+        </div>
+      </nav>
+    </div><!-- End Page Title -->
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+          {% for contact in contacts %}
+            <div class="col-md-6">
+              <a href="{% if contact.link %}{{ contact.link }}{% endif %}" class="info-item d-flex align-items-center" data-aos="fade-up" data-aos-delay="400" target="_blank">
+                <i class="icon {{ contact.botstrap_icon }} flex-shrink-0"></i>
+                <div>
+                  <h3>{{ contact.name }}</h3>
+                  <p>{{ contact.value }}</p>
+                </div>
+              </a>
+            </div><!-- End Info Item -->
+          {% endfor %}
+        </div>
+
+        
+        <form method="post" class="contact-form" data-aos="fade-up" data-aos-delay="200">
+            {% csrf_token %}
+
+            <div class="row gy-4">
+
+                <div class="col-md-6">
+                    <input type="text" name="name" class="form-control"
+                          placeholder="{% trans 'Ismingiz' %}*" required>
+                </div>
+
+                <div class="col-md-6">
+                    <input type="text" name="subject" class="form-control"
+                          placeholder="{% trans 'Mavzu (maqsad)' %}">
+                </div>
+
+                <div class="col-md-6">
+                    <input type="email" name="email" class="form-control"
+                          placeholder="Email*" required>
+                </div>
+
+                <div class="col-md-6">
+                    <input type="text" name="telegram" class="form-control"
+                          placeholder="Telegram (@username)">
+                </div>
+
+                <div class="col-12">
+                    <textarea name="message" class="form-control" rows="6"
+                              placeholder="{% trans 'Xabar' %}*" required></textarea>
+                </div>
+
+                <div class="col-12 text-center">
+                    <button type="submit" class="btn btn-primary">
+                        {% trans 'Xabarni yuborish' %}
+                    </button>
+                </div>
+
+            </div>
+        </form>
+
+
+      </div>
+
+    </section><!-- /Contact Section -->
+
+  </main>
+{% endblock %}
